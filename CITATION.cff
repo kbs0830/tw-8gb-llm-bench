@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "tw-8gb-llm-bench"
+message: "If you use this software or dataset, please cite it as below."
+type: software
+authors:
+  - alias: "kbs0830"
+repository-code: "https://github.com/kbs0830/tw-8gb-llm-bench"
+url: "https://github.com/kbs0830/tw-8gb-llm-bench"
+license: MIT
+keywords:
+  - llm-benchmark
+  - traditional-chinese
+  - taiwan
+  - energy-efficiency
+  - tool-calling
+  - edge-ai
+  - open-data
