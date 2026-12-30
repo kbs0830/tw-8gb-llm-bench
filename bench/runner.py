@@ -11,6 +11,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import statistics
 import sys
 import tempfile
@@ -186,7 +187,32 @@ def meta(client: Client, model: str, hardware: str) -> dict:
 
 
 def safe(name: str) -> str:
-    return name.replace(":", "-").replace("/", "-")
+    """檔名零件白名單：只留 A-Za-z0-9._-，不允許「..」與開頭的點。"""
+    cleaned = re.sub(r"\.{2,}", "-", re.sub(r"[^A-Za-z0-9._-]", "-", name))
+    return cleaned.lstrip(".") or "unknown"
+
+
+def inside(root: Path, *parts: str) -> Path:
+    """組出路徑並確認解析後仍在 root 裡面；寫入、刪除前都要經過這裡。"""
+    path = root.joinpath(*parts)
+    if not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError("輸出路徑跑到結果資料夾外面")
+    return path
+
+
+def stem_for(model: str, quant: str, repeat: bool) -> str:
+    # 「@」是固定分隔字元（issue 2 指定 <model>@<quant>），兩邊零件各自過白名單
+    return f"repeatability-{safe(model)}" if repeat else f"{safe(model)}@{safe(quant)}"
+
+
+def finished(path: Path, info: dict) -> bool:
+    """已有同模型、同題庫、同設定的完整成績單就不重跑。"""
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    keys = ("model", "digest", "tasks_sha256", "options")
+    return bool(old.get("complete")) and report.verify(path) and all(old.get(k) == info.get(k) for k in keys)
 
 
 def cv(values: list[float]) -> float:
@@ -275,10 +301,14 @@ def main(argv=None) -> int:
             if deadline and dt.datetime.now() >= deadline:
                 break
             info = meta(client, model, hardware)
-            stem = f"repeatability-{safe(model)}" if args.repeat_check else f"{safe(model)}@{info['quant']}"
-            partial = args.out / "tmp" / f"{stem}.jsonl"
+            stem = stem_for(model, info["quant"], args.repeat_check)
+            partial = inside(args.out, "tmp", f"{stem}.jsonl")
+            final = inside(args.out, safe(hardware), f"{stem}.json")
             if args.fresh:
                 partial.unlink(missing_ok=True)
+            elif not partial.exists() and finished(final, info):
+                log(f"{model} 已有完整成績單，略過（要重跑加 --fresh）")
+                continue
             log(f"開始 {model}（{len(tasks)} 題）")
             try:
                 rows, complete = run_rows(client, sampler, model, tasks, partial, Guard(), deadline)
@@ -295,7 +325,7 @@ def main(argv=None) -> int:
             else:
                 doc["summary"] = report.summarize(rows)
             doc["results"] = rows
-            report.write(args.out / hardware / f"{stem}.json", doc)
+            report.write(final, doc)
             if complete:
                 partial.unlink(missing_ok=True)
             log(f"完成 {model} complete={complete}")

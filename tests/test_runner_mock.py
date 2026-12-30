@@ -12,7 +12,7 @@ from unittest import mock
 from bench import power, report, runner
 from bench.client import Client
 
-STATE = {"delay": 0.0, "size_vram": 100, "calls": 0}
+STATE = {"delay": 0.0, "size_vram": 100, "calls": 0, "mode": ""}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -24,6 +24,21 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         for o in objs:
             self.wfile.write((json.dumps(o) + "\n").encode())
+
+    def _misbehave(self, mode):
+        """trickle：一直送資料但不換行；flood：超大單行。"""
+        self.send_response(200)
+        self.end_headers()
+        try:
+            if mode == "flood":
+                self.wfile.write(b"x" * (2 << 20))
+                return
+            for _ in range(100):
+                self.wfile.write(b"x")
+                self.wfile.flush()
+                time.sleep(0.05)
+        except OSError:
+            pass
 
     def do_GET(self):
         if self.path == "/api/version":
@@ -39,6 +54,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/generate":
             return self._send({"done": True})
         STATE["calls"] += 1
+        if STATE["mode"]:
+            return self._misbehave(STATE["mode"])
         time.sleep(STATE["delay"])
         try:
             self._send({"message": {"content": "答案：資料不足"}, "done": False},
@@ -78,7 +95,7 @@ class RunnerMockTest(unittest.TestCase):
         cls.server.server_close()
 
     def setUp(self):
-        STATE.update(delay=0.0, size_vram=100, calls=0)
+        STATE.update(delay=0.0, size_vram=100, calls=0, mode="")
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.partial = Path(self.tmp.name) / "p.jsonl"
@@ -115,6 +132,18 @@ class RunnerMockTest(unittest.TestCase):
         self.assertTrue(all(r["error"].startswith("TimeoutError") for r in rows))
         self.assertLess(time.monotonic() - started, 5)
 
+    def test_wall_timeout_without_newline(self):
+        STATE["mode"] = "trickle"
+        started = time.monotonic()
+        with self.assertRaises(TimeoutError):
+            Client(self.url, read_timeout=5, wall_timeout=0.3).chat("m:1", "s", "u")
+        self.assertLess(time.monotonic() - started, 2)
+
+    def test_oversized_line_rejected(self):
+        STATE["mode"] = "flood"
+        with self.assertRaisesRegex(RuntimeError, "上限"):
+            Client(self.url).chat("m:1", "s", "u")
+
     def test_report_checksum_detects_edit(self):
         rows, _ = self.run_rows()
         path = Path(self.tmp.name) / "r.json"
@@ -122,6 +151,36 @@ class RunnerMockTest(unittest.TestCase):
         self.assertTrue(report.verify(path))
         path.write_text(path.read_text(encoding="utf-8").replace('"passed": false', '"passed": true'), encoding="utf-8")
         self.assertFalse(report.verify(path))
+
+
+class FileNameTest(unittest.TestCase):
+    def test_safe_is_whitelist(self):
+        for bad in ("..\\..\\evil", "../../evil", "a/b\\c:d*e?f", "..", ".hidden", "C:\\x", ""):
+            out = runner.safe(bad)
+            self.assertRegex(out, r"^[A-Za-z0-9_-][A-Za-z0-9._-]*$", bad)
+            self.assertNotIn("..", out)
+
+    def test_quant_is_filtered_and_path_stays_inside(self):
+        stem = runner.stem_for("m:1", "../../../Q4\\x", False)
+        self.assertNotRegex(stem, r"[\\/]|\.\.")
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(runner.inside(Path(d), "hw", f"{stem}.json").parent, Path(d) / "hw")
+            with self.assertRaises(ValueError):
+                runner.inside(Path(d), "..", "evil.json")
+
+    def test_existing_names_unchanged(self):
+        for model in ("gemma3:1b", "llama3.2:3b", "phi4-mini:latest", "gemma3:4b", "llama3.1:8b", "gemma3:12b"):
+            self.assertEqual(runner.stem_for(model, "Q4_K_M", False), model.replace(":", "-") + "@Q4_K_M")
+            self.assertEqual(runner.stem_for(model, "Q4_K_M", True), "repeatability-" + model.replace(":", "-"))
+
+    def test_finished_report_is_recognised(self):
+        info = {"model": "m:1", "digest": "abc", "tasks_sha256": "t", "options": {"seed": 42}}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.json"
+            self.assertFalse(runner.finished(path, info))
+            report.write(path, {**info, "complete": True, "results": []})
+            self.assertTrue(runner.finished(path, info))
+            self.assertFalse(runner.finished(path, {**info, "digest": "other"}))
 
 
 class PowerTest(unittest.TestCase):
