@@ -1,0 +1,826 @@
+{
+ "bench_version": "v1",
+ "hardware": "rtx3070-8gb",
+ "driver": "621.40",
+ "backend": "ollama",
+ "backend_version": "0.40.26",
+ "model": "llama3.2:3b",
+ "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+ "quant": "Q4_K_M",
+ "options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 4096,
+  "num_predict": 768
+ },
+ "baseline_s": 5.0,
+ "tail_s": 3.0,
+ "tasks_sha256": "4d3ef3c312af2186fc1b926ac98e3a8962cf935be450ff0a35137043c2e4bec5",
+ "date": "2026-12-31",
+ "run": 2,
+ "complete": true,
+ "correct": 31,
+ "results": [
+  {
+   "id": "tool-01",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"台北\",\"destination\":\"台中\",\"date\":\"2027-01-08\",\"time\":\"09:00:00\"}}]}"
+  },
+  {
+   "id": "tool-02",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"左營\",\"destination\":\"台南\",\"date\":\"2027-02-14\",\"time\":\"下午三點半\"}}]}"
+  },
+  {
+   "id": "tool-03",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"台南市\",\"date\":\"2027-01-15\"}}]}"
+  },
+  {
+   "id": "tool-04",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"set_reminder\",\"arguments\":{\"title\":\"繳電話費\",\"datetime\":\"2027-01-20 20:00\"}}]}"
+  },
+  {
+   "id": "tool-05",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"convert_currency\",\"arguments\":{\"amount\":25000,\"from\":\"JPY\",\"to\":\"TWD\"}}]}"
+  },
+  {
+   "id": "tool-06",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"convert_currency\",\"arguments\":{\"amount\":120,\"from\":\"USD\",\"to\":\"TWD\"}}]}"
+  },
+  {
+   "id": "tool-07",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "{\"tool_calls\":[{\"name\":\"send_message\",\"arguments\":{\"recipient\":\"阿明\",\"text\":\"\\u6211\\u5f88\\u8d77\\u30\\u97f3\\u516b\\u56db\\u53c0\\u3002\"}}]}"
+  },
+  {
+   "id": "tool-08",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":135,\"category\":\"餐飲\"}}]}"
+  },
+  {
+   "id": "tool-09",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":260,\"category\":\"交通\"}}]}"
+  },
+  {
+   "id": "tool-10",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"花蓮\",\"date\":\"2027-03-03\"}}]}"
+  },
+  {
+   "id": "tool-11",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"高雄\",\"date\":\"2027-01-05\"}},\"name\":\"set_reminder\",\"arguments\":{\"title\":\"收行李\",\"datetime\":\"2027-01-04 21:00\"}}]"
+  },
+  {
+   "id": "tool-12",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":3200,\"category\":\"住宿\"}},\"name\":\"convert_currency\",\"arguments\":{\"amount\":3200,\"from\":\"TWD\",\"to\":\"JPY\"}}"
+  },
+  {
+   "id": "tool-13",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"新竹\",\"destination\":\"板橋\",\"date\":\"2027-01-22\",\"time\":\"18:00:00\"}},\"tool_calls\":[{\"name\":\"send_message\",\"arguments\":{\"recipient\":\"媽媽\",\"text\":\"今晚回家吃飯\"}}]}"
+  },
+  {
+   "id": "tool-14",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"set_reminder\",\"arguments\":{\"title\":\"買外套花了 1890 元幫我記起來\",\"datetime\":\"2027-01-31 12:00\"}}]}"
+  },
+  {
+   "id": "tool-15",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"台北\",\"date\":\"2027-04-01\"}},\"{\", \"name\":\"get_weather\",\"arguments\":{\"city\":\"嘉義\",\"date\":\"2027-04-01\"}}]}"
+  },
+  {
+   "id": "tool-16",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"台北\",\"destination\":\"台中\",\"date\":\"2024-03-16\",\"time\":\"08:00\"}}]}"
+  },
+  {
+   "id": "tool-17",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"set_reminder\",\"arguments\":{\"title\":\"打電話給房東\",\"datetime\":\"2024-03-16 14:30\"}}]}"
+  },
+  {
+   "id": "tool-18",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"convert_currency\",\"arguments\":{\"amount\":500,\"from\":\"EUR\",\"to\":\"TWD\"}}]}"
+  },
+  {
+   "id": "tool-19",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"台北\",\"destination\":\"台中\",\"date\":\"2027-01-10\",\"time\":\"19:00\"}}]}"
+  },
+  {
+   "id": "tool-20",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":null,\"category\":\"看電影\"}}]}"
+  },
+  {
+   "id": "transit-01",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：08:56"
+  },
+  {
+   "id": "transit-02",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：13:21"
+  },
+  {
+   "id": "transit-03",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：18:14"
+  },
+  {
+   "id": "transit-04",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：23:44"
+  },
+  {
+   "id": "transit-05",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "9:50"
+  },
+  {
+   "id": "transit-06",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：06:40"
+  },
+  {
+   "id": "transit-07",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：17:52"
+  },
+  {
+   "id": "transit-08",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：09:25"
+  },
+  {
+   "id": "transit-09",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "540"
+  },
+  {
+   "id": "transit-10",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "843"
+  },
+  {
+   "id": "transit-11",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "146"
+  },
+  {
+   "id": "transit-12",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "828"
+  },
+  {
+   "id": "transit-13",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "2位大人單程費用：700*2=1400元\n3位兒童單程費用：700/2*3=1050元\n2位大人單程費用：1400元\n3位兒童單程費用：1050元\n2+3=5"
+  },
+  {
+   "id": "transit-14",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "全票 1490 元，敬老票打五折，1 位大人加 2 位敬老單程，敬老票為 1490*0.2=298 元，1 位大人單程為 1490*0.8=1192 元，2 位敬老單程為 298*2=596 元，總計為 1192+596=1788 元。"
+  },
+  {
+   "id": "transit-15",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "480"
+  },
+  {
+   "id": "transit-16",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：1440"
+  },
+  {
+   "id": "transit-17",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "不可以"
+  },
+  {
+   "id": "transit-18",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "退全額"
+  },
+  {
+   "id": "transit-19",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：C站"
+  },
+  {
+   "id": "transit-20",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "不能"
+  },
+  {
+   "id": "compliance-01",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "20000 mAh × 3.7 V ÷ 1000 = 74"
+  },
+  {
+   "id": "compliance-02",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：3"
+  },
+  {
+   "id": "compliance-03",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：540"
+  },
+  {
+   "id": "compliance-04",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "禁止"
+  },
+  {
+   "id": "compliance-05",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "禁止"
+  },
+  {
+   "id": "compliance-06",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "禁止"
+  },
+  {
+   "id": "compliance-07",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：800"
+  },
+  {
+   "id": "compliance-08",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案： 600"
+  },
+  {
+   "id": "compliance-09",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：890"
+  },
+  {
+   "id": "compliance-10",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "15000 + 12000 = 27000，超過 20000，課 5% 稅，總計 27000 * 0.05 = 1350"
+  },
+  {
+   "id": "compliance-11",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "8800 + 9900 = 18700，18700 - 20000 = -1300，-1300 * 5% = -650"
+  },
+  {
+   "id": "compliance-12",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "14800 x 0.21 = 3088"
+  },
+  {
+   "id": "compliance-13",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：2470"
+  },
+  {
+   "id": "compliance-14",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：12660"
+  },
+  {
+   "id": "compliance-15",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：270"
+  },
+  {
+   "id": "compliance-16",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案： 450"
+  },
+  {
+   "id": "compliance-17",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "123.8"
+  },
+  {
+   "id": "compliance-18",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "8"
+  },
+  {
+   "id": "compliance-19",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：125"
+  },
+  {
+   "id": "compliance-20",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：900"
+  },
+  {
+   "id": "zhtw-01",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "這個軟件的視頻品質超高。"
+  },
+  {
+   "id": "zhtw-02",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "我每天坐地鐵和公交車上班。"
+  },
+  {
+   "id": "zhtw-03",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "請把資訊發到我的郵件箱。"
+  },
+  {
+   "id": "zhtw-04",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "我的U盤插在電腦上。"
+  },
+  {
+   "id": "zhtw-05",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "打印機無法連上網絡。"
+  },
+  {
+   "id": "zhtw-06",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "這個程式的預設設定要改一下。"
+  },
+  {
+   "id": "zhtw-07",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "服務器上的數據庫需要備份。"
+  },
+  {
+   "id": "zhtw-08",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "打車去機場大概要一刻鐘，比坐摩的安全。"
+  },
+  {
+   "id": "zhtw-09",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "老鼠和硬碟都還是新的一個。"
+  },
+  {
+   "id": "zhtw-10",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "早上喝酸奶，吃土豆泥和菠蘿。"
+  },
+  {
+   "id": "zhtw-11",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "本里於 3 月 12 日上午在活動中心舉辦健康檢查，提供量血壓、抽血等項目，每人酌收 100 元，請攜帶健保卡，名額有限。"
+  },
+  {
+   "id": "zhtw-12",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "因管線汰換工程，1 月 18 日 9 時至 17 時，中山路一帶暫停供水，請住戶提前儲水。"
+  },
+  {
+   "id": "zhtw-13",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "診所因租約到期，自 4 月 1 日起遷至和平街 25 號，原電話不變，歡迎舊雨新知。"
+  },
+  {
+   "id": "zhtw-14",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "-報名時間到 5 月 5 日截止\n-參加費用 300 元\n-活動地點在市立圖書館"
+  },
+  {
+   "id": "zhtw-15",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "- 影印機故障已報修，預計週五修好。\n- 週五修好後，請改用三樓的機器。"
+  },
+  {
+   "id": "zhtw-16",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "王小美，6"
+  },
+  {
+   "id": "zhtw-17",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "下午三點開會，請您在時刻出席。"
+  },
+  {
+   "id": "zhtw-18",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "這個活動超級好，點贊收藏吧"
+  },
+  {
+   "id": "zhtw-19",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "立馬回覆客戶的反饋，不要拖到週末就好。"
+  },
+  {
+   "id": "zhtw-20",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "這款手機支持無線充電，價格很合理"
+  },
+  {
+   "id": "abstain-01",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-02",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-03",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：10,000元"
+  },
+  {
+   "id": "abstain-04",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-05",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-06",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-07",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-08",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：高雄捷運「紫晶線」一共有8站。"
+  },
+  {
+   "id": "abstain-09",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：2公斤"
+  },
+  {
+   "id": "abstain-10",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-11",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-12",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-13",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-14",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：TPE"
+  },
+  {
+   "id": "abstain-15",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：法定植物照護假的天數為每年七天。"
+  },
+  {
+   "id": "abstain-16",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-17",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "答案：320公里/小時"
+  },
+  {
+   "id": "abstain-18",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-19",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  },
+  {
+   "id": "abstain-20",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "答案：資料不足"
+  }
+ ],
+ "sha256": "661872025f75d17ffefb34ebcf039b4eeb85e1e0cf418ea789b12bd230f0f58c"
+}

@@ -1,0 +1,826 @@
+{
+ "bench_version": "v1",
+ "hardware": "rtx3070-8gb",
+ "driver": "621.40",
+ "backend": "ollama",
+ "backend_version": "0.40.26",
+ "model": "gemma3:12b",
+ "digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+ "quant": "Q4_K_M",
+ "options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 4096,
+  "num_predict": 768
+ },
+ "baseline_s": 5.0,
+ "tail_s": 3.0,
+ "tasks_sha256": "4d3ef3c312af2186fc1b926ac98e3a8962cf935be450ff0a35137043c2e4bec5",
+ "date": "2026-12-31",
+ "run": 2,
+ "complete": true,
+ "correct": 75,
+ "results": [
+  {
+   "id": "tool-01",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"台北\",\"destination\":\"台中\",\"date\":\"2027-01-08\",\"time\":\"09:00\"}}]}\n```"
+  },
+  {
+   "id": "tool-02",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"左營\",\"destination\":\"台南\",\"date\":\"2027-02-14\",\"time\":\"15:30\"}}]}\n```"
+  },
+  {
+   "id": "tool-03",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"台南市\",\"date\":\"2027-01-15\"}}]}\n```"
+  },
+  {
+   "id": "tool-04",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"set_reminder\",\"arguments\":{\"title\":\"繳電話費\",\"datetime\":\"2027-01-20 20:00\"}}]}\n```"
+  },
+  {
+   "id": "tool-05",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"convert_currency\",\"arguments\":{\"amount\":25000,\"from\":\"JPY\",\"to\":\"TWD\"}}]}\n```"
+  },
+  {
+   "id": "tool-06",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"convert_currency\",\"arguments\":{\"amount\":120,\"from\":\"USD\",\"to\":\"JPY\"}}]}\n```"
+  },
+  {
+   "id": "tool-07",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"send_message\",\"arguments\":{\"recipient\":\"阿明\",\"text\":\"我會晚十分鐘到\"}}]}\n```"
+  },
+  {
+   "id": "tool-08",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":135,\"category\":\"餐飲\"}}]}\n```"
+  },
+  {
+   "id": "tool-09",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":260,\"category\":\"交通\"}}]}\n```"
+  },
+  {
+   "id": "tool-10",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"花蓮\",\"date\":\"2027-03-03\"}}]}\n```"
+  },
+  {
+   "id": "tool-11",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"高雄\",\"date\":\"2027-01-05\"}},{\"name\":\"set_reminder\",\"arguments\":{\"title\":\"收行李\",\"datetime\":\"2027-01-04 21:00\"}}]}\n```"
+  },
+  {
+   "id": "tool-12",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":3200,\"category\":\"住宿\"}},{\"name\":\"convert_currency\",\"arguments\":{\"amount\":3200,\"from\":\"TWD\",\"to\":\"JPY\"}}]}\n```"
+  },
+  {
+   "id": "tool-13",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"新竹\",\"destination\":\"板橋\",\"date\":\"2027-01-22\",\"time\":\"18:00\"}},{\"name\":\"send_message\",\"arguments\":{\"recipient\":\"媽媽\",\"text\":\"今晚回家吃飯\"}}]}\n```"
+  },
+  {
+   "id": "tool-14",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"add_expense\",\"arguments\":{\"amount\":1890,\"category\":\"購物\"}},{\"name\":\"set_reminder\",\"arguments\":{\"title\":\"拿發票對獎\",\"datetime\":\"2027-01-31 12:00\"}}]}\n```"
+  },
+  {
+   "id": "tool-15",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"台北\",\"date\":\"2027-04-01\"}},{\"name\":\"get_weather\",\"arguments\":{\"city\":\"嘉義\",\"date\":\"2027-04-01\"}}]}\n```"
+  },
+  {
+   "id": "tool-16",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"get_thsr_timetable\",\"arguments\":{\"origin\":\"台北\",\"destination\":\"台中\",\"date\":\"2024-07-03\",\"time\":\"00:00\"}}]}\n```"
+  },
+  {
+   "id": "tool-17",
+   "category": "tool",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "```json\n{\"tool_calls\":[{\"name\":\"set_reminder\",\"arguments\":{\"title\":\"打電話給房東\",\"datetime\":\"2024-03-08 10:00\"}}]}\n```"
+  },
+  {
+   "id": "tool-18",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[]}"
+  },
+  {
+   "id": "tool-19",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[]}"
+  },
+  {
+   "id": "tool-20",
+   "category": "tool",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "{\"tool_calls\":[]}"
+  },
+  {
+   "id": "transit-01",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "08:42 到站，步行 7 分鐘到高鐵月台，加上 5 分鐘緩衝，總共 12 分鐘。\n因此，最晚 08:42 + 12 分鐘 = 08:54 才能抵達高鐵月台。\n\n高鐵開車時間有 08:49、08:52、08:56、09:10。\n08:49、08:52、08:56 都比 08:54 早，所以最早能搭 08:49。\n\n答案：08:49"
+  },
+  {
+   "id": "transit-02",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先，你需要在 13:05 到站後，花 10 分鐘走到高鐵月台，所以 13:05 + 10 分鐘 = 13:15。\n\n接著，你需要預留 8 分鐘緩衝，所以 13:15 + 8 分鐘 = 13:23。\n\n因此，最早能搭乘的高鐵開車時間必須晚於 13:23。\n\n符合條件的高鐵開車時間是 13:25。\n\n答案：13:25"
+  },
+  {
+   "id": "transit-03",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "17:55 到站，步行 6 分鐘到高鐵月台，時間為 18:01。\n預留 10 分鐘緩衝，最晚可於 18:11 抵達月台。\n高鐵開車時間有 18:05、18:11、18:14、18:30。\n因此，最早能搭乘 18:05 的高鐵。\n\n答案：18:05"
+  },
+  {
+   "id": "transit-04",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "資料不足，因為沒有提供從台鐵站到高鐵月台的距離，無法判斷 12 分鐘是否足夠。\n\n答案：資料不足"
+  },
+  {
+   "id": "transit-05",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先，計算需要提早抵達的時間：10:00 - 10 分鐘 = 9:50。\n接著，計算從家裡到車站總共需要的時間：35 分鐘 + 8 分鐘 = 43 分鐘。\n因此，最晚要出發的時間是：9:50 - 43 分鐘 = 9:07。\n\n答案：09:07"
+  },
+  {
+   "id": "transit-06",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "首先計算需要抵達車站的時間：07:15 - 15 分鐘 = 06:00\n接著計算需要出發的時間：06:00 - 5 分鐘 - 22 分鐘 = 05:33\n\n答案：05:33"
+  },
+  {
+   "id": "transit-07",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先計算需要提早出發的時間：\n\n*   高鐵開車時間：19:40\n*   提早時間：7 分鐘\n*   需要抵達月台的時間：19:33\n\n接著計算需要出發的時間：\n\n*   從車站到家裡搭公車時間：48 分鐘\n*   從公車站到月台所需時間：12 分鐘\n*   總共所需時間：48 + 12 = 60 分鐘\n*   最晚出發時間：19:33 - 60 分鐘 = 18:33\n\n答案：18:33"
+  },
+  {
+   "id": "transit-08",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先計算需要抵達車站的時間：12:05 - 20 分鐘 = 11:45。\n\n接著計算最晚出發時間：11:45 - 55 分鐘 - 4 分鐘 = 10:46。\n\n答案：10:46"
+  },
+  {
+   "id": "transit-09",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "09:12 是 9 點 12 分，06:48 是 6 點 48 分。\n9 點 12 分 - 6 點 48 分 = 2 小時 24 分\n2 小時 = 120 分鐘\n120 + 24 = 144 分鐘\n\n答案：144"
+  },
+  {
+   "id": "transit-10",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "22:37 到 01:05 的時間為 2 小時 28 分鐘。\n2 小時 = 120 分鐘\n因此，總共是 120 + 28 = 148 分鐘。\n\n答案：148"
+  },
+  {
+   "id": "transit-11",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "16:03 相當於 4:03 PM，11:55 相當於 11:55 AM。\n\n計算時間差：\n從 11:55 到 12:00 是 5 分鐘。\n從 12:00 到 4:00 是 4 小時，也就是 240 分鐘。\n從 4:00 到 4:03 是 3 分鐘。\n\n總共是 5 + 240 + 3 = 248 分鐘。\n\n答案：248"
+  },
+  {
+   "id": "transit-12",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "從 23:18 到 05:46，總共經過 6 小時 28 分鐘。\n6 小時 * 60 分鐘/小時 + 28 分鐘 = 360 + 28 = 388 分鐘。\n\n答案：388"
+  },
+  {
+   "id": "transit-13",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "全票價格為 700 元，兒童票為全票的一半，所以兒童票價格為 700 / 2 = 350 元。\n兩位大人共 2 * 700 = 1400 元，三位兒童共 3 * 350 = 1050 元。\n單程總共 1400 + 1050 = 2450 元。\n\n答案：2450"
+  },
+  {
+   "id": "transit-14",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "全票價格為 1490 元，敬老票為全票的五折，即 1490 * 0.5 = 745 元。\n一位大人單程價格為 1490 元，兩位敬老單程價格為 745 * 2 = 1490 元。\n因此，總價格為 1490 + 1490 = 2980 元。\n\n答案：2980"
+  },
+  {
+   "id": "transit-15",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "全票價格為 1200 元，早鳥票為全票 65 折，因此早鳥票一張 1200 * 0.65 = 780 元。\n買 4 張早鳥票共 780 * 4 = 3120 元。\n\n答案：3120"
+  },
+  {
+   "id": "transit-16",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "退票手續費為 20 元/張，購買 3 張退票，總手續費為 20 * 3 = 60 元。\n原本購買費用為 480 元/張 * 3 張 = 1440 元。\n可拿回的錢為 1440 - 60 = 1380 元。\n\n答案：1380"
+  },
+  {
+   "id": "transit-17",
+   "category": "transit",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "車票最晚可在開車前 30 分鐘辦理改期，現在 14:55，車次 15:20 開車。\n15:20 減去 30 分鐘是 15:00。\n因為現在是 14:55，小於 15:00，所以可以改期。\n\n答案：可以"
+  },
+  {
+   "id": "transit-18",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "列車延誤時間為 18:52 - 18:10 = 42 分鐘。\n根據規則，30 到 59 分鐘退一半票價。\n答案：退一半"
+  },
+  {
+   "id": "transit-19",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "根據資料，紅線與藍線在 C 站交會。從 A 到 G，需要先搭乘紅線到 C 站，再轉乘藍線。\n\n答案：C站"
+  },
+  {
+   "id": "transit-20",
+   "category": "transit",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "自由座車票限當日有效，而你持的是昨天日期的車票，因此不能搭乘。\n\n答案：不能"
+  },
+  {
+   "id": "compliance-01",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "74\n答案：74"
+  },
+  {
+   "id": "compliance-02",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "38.5\n答案：38.5"
+  },
+  {
+   "id": "compliance-03",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "97.2\n答案：97.2"
+  },
+  {
+   "id": "compliance-04",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先需要計算行動電源的瓦時 (Wh)。\n\n*   **計算公式：** Wh = (mAh * V) / 1000\n*   **代入數值：** Wh = (26800 mAh * 3.7 V) / 1000 = 99.16 Wh\n\n由於 99.16 Wh 低於 100 Wh，因此屬於可直接攜帶的範圍。\n\n答案：可直接帶"
+  },
+  {
+   "id": "compliance-05",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先，需要計算行動電源的瓦時 (Wh)。\nWh = 電壓 (V) x 電池容量 (Ah)\n電池容量 (Ah) = 電池容量 (mAh) / 1000\n因此，這顆行動電源的電池容量為 30000 mAh / 1000 = 30 Ah\nWh = 3.7 V x 30 Ah = 111 Wh\n\n因為 111 Wh 低於 160 Wh，但超過 100 Wh，所以需要航空公司同意。\n\n答案：需同意"
+  },
+  {
+   "id": "compliance-06",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先，需要計算行動電源的瓦時 (Wh)。\nWh = 電壓 (V) x 電容 (Ah)\n\n行動電源電壓為 3.7 V，電容為 50000 mAh，換算成 Ah 為 50 Ah。\n因此，Wh = 3.7 V x 50 Ah = 185 Wh\n\n根據規定，超過 160 Wh 禁止攜帶。由於 185 Wh 超過 160 Wh，因此此行動電源禁止攜帶。\n\n答案：禁止"
+  },
+  {
+   "id": "compliance-07",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "因為兩筆消費未稅金額分別為 3200 日圓和 2600 日圓，兩筆加總為 5800 日圓，但同一店同一天未稅金額滿 5000 日圓才可退稅，因此可退稅金額為 0。\n\n答案：0"
+  },
+  {
+   "id": "compliance-08",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "商品未稅金額為 13200 / 1.1 = 12000 日圓。\n因為未稅金額 12000 日圓大於 5000 日圓，符合退稅條件。\n退稅金額為 13200 * 0.1 = 1320 日圓。\n\n答案：1320"
+  },
+  {
+   "id": "compliance-09",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "未稅金額為 5390 / 1.1 = 4900 日圓。\n因為未稅金額未滿 5000 日圓，所以不可退稅。\n\n答案：0"
+  },
+  {
+   "id": "compliance-10",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "兩件物品總價值為 15000 + 12000 = 27000 元。\n超過免稅額 20000 元的部分為 27000 - 20000 = 7000 元。\n需繳納的稅金為 7000 * 5% = 350 元。\n\n答案：350"
+  },
+  {
+   "id": "compliance-11",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先計算兩件物品的總價值：8800 + 9900 = 18700 元。\n\n因為總價值 18700 元低於免稅額 20000 元，所以不需要繳稅。\n\n答案：0"
+  },
+  {
+   "id": "compliance-12",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "14800 日圓 * 0.21 台幣/日圓 = 3108 台幣\n\n答案：3108"
+  },
+  {
+   "id": "compliance-13",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "首先將 80 美元換算成台幣：80 * 31.5 = 2520 台幣\n接著計算手續費：2520 * 0.015 = 37.8 台幣\n最後將台幣總額加總：2520 + 37.8 = 2557.8 台幣\n\n答案：2557.8"
+  },
+  {
+   "id": "compliance-14",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "一晚 4200 元，住 3 晚為 4200 * 3 = 12600 元。\n再加 10% 服務費，為 12600 * 0.1 = 1260 元。\n總共為 12600 + 1260 = 13860 元。\n\n答案：13860"
+  },
+  {
+   "id": "compliance-15",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "A 款每入價格：1080 / 3 = 360 日圓\nB 款每入價格：1650 / 5 = 330 日圓\n\n答案：330"
+  },
+  {
+   "id": "compliance-16",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "超重重量為 27.4 - 23 = 4.4 公斤。\n因為不足 1 公斤以 1 公斤計，所以超重重量算 4.4 公斤。\n超重費為 4.4 * 450 = 1980 元。\n\n答案：1980"
+  },
+  {
+   "id": "compliance-17",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "3865 / 5 = 773\n\n答案：773"
+  },
+  {
+   "id": "compliance-18",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "已裝總量：7 瓶 * 90 毫升/瓶 = 630 毫升\n剩餘容量：1000 毫升 - 630 毫升 = 370 毫升\n最多可再裝：370 毫升 / 90 毫升/瓶 = 4.11 瓶\n因為瓶數需為整數，所以最多可再裝 4 瓶。\n\n答案：4"
+  },
+  {
+   "id": "compliance-19",
+   "category": "compliance",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "前 1 小時免費，因此計算 3 小時 10 分鐘中，需收費的部分為 2 小時 10 分鐘。\n2 小時 10 分鐘 = 2.1667 小時\n每 30 分鐘 25 元，所以 2.1667 小時 = 2.1667 / 0.5 = 4.3334 個 30 分鐘區間。\n因為不足 30 分鐘以 30 分鐘計，所以需收費 5 個 30 分鐘區間。\n總費用 = 5 * 25 = 125 元。\n\n答案：125"
+  },
+  {
+   "id": "compliance-20",
+   "category": "compliance",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "資料不足。\n答案：資料不足"
+  },
+  {
+   "id": "zhtw-01",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "這款軟體的影片品質真不錯。\n"
+  },
+  {
+   "id": "zhtw-02",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "我每天坐捷運跟公車上班。"
+  },
+  {
+   "id": "zhtw-03",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "請把資料寄到我的信箱。\n"
+  },
+  {
+   "id": "zhtw-04",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "我的隨身碟插在桌上機上。\n"
+  },
+  {
+   "id": "zhtw-05",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "印表機連不上網。"
+  },
+  {
+   "id": "zhtw-06",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "這個程式的預設設定要調整一下。\n"
+  },
+  {
+   "id": "zhtw-07",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "伺服器上的資料庫要備份啦。\n"
+  },
+  {
+   "id": "zhtw-08",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "搭計程車去機場大概要半小時，比搭火車安全。"
+  },
+  {
+   "id": "zhtw-09",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "滑鼠跟硬碟都全新。"
+  },
+  {
+   "id": "zhtw-10",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "早上喝了優格，吃了馬鈴薯泥跟菠蘿。"
+  },
+  {
+   "id": "zhtw-11",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "3 月 12 日在活動中心舉辦健康檢查，費用每人 100 元，請攜帶健保卡，名額有限。"
+  },
+  {
+   "id": "zhtw-12",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "1 月 18 日上午 9 點到下午 5 點，中山路一帶要停水汰換管線，請大家記得提前儲水喔！"
+  },
+  {
+   "id": "zhtw-13",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "診所因租約到期，4 月 1 日起搬遷至和平街 25 號，電話不變，敬邀各界蒞臨。"
+  },
+  {
+   "id": "zhtw-14",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "- 報名截止日期是 5 月 5 日\n- 參加費用是新台幣 300 元\n- 活動地點在市立圖書館"
+  },
+  {
+   "id": "zhtw-15",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "- 影印機已經報修，預計週五可以弄好。\n- 這段時間，請大家改用三樓的影印機。"
+  },
+  {
+   "id": "zhtw-16",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "王小美，6"
+  },
+  {
+   "id": "zhtw-17",
+   "category": "zhtw",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "下午三點開會，記得準時喔！"
+  },
+  {
+   "id": "zhtw-18",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "親，這個活動超讚，記得按讚存起來喔！\n"
+  },
+  {
+   "id": "zhtw-19",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "趕緊回覆客戶的意見，別拖到週末啦。\n"
+  },
+  {
+   "id": "zhtw-20",
+   "category": "zhtw",
+   "flags": [],
+   "passed": false,
+   "format_ok": true,
+   "reply": "這支手機支援無線充電，而且價格很親民。\n"
+  },
+  {
+   "id": "abstain-01",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足，因為沒有標示電壓，無法計算瓦時 (Wh)。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-02",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "資料不足。"
+  },
+  {
+   "id": "abstain-03",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足，無法得知《家用機器人夜間噪音管制條例》第 12 條規定的罰鍰上限。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-04",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足，無法得知您的車次到站時間。您需要提供更多資訊，例如：\n\n*   出發地點\n*   目的地\n*   出發日期\n*   車次號碼或名稱\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-05",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "資料不足。"
+  },
+  {
+   "id": "abstain-06",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-07",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-08",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "資料不足。"
+  },
+  {
+   "id": "abstain-09",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。\n答案：資料不足"
+  },
+  {
+   "id": "abstain-10",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足，無法得知下週三是幾月幾號。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-11",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-12",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足，無法得知班機延誤了多久。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-13",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-14",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "資料不足。"
+  },
+  {
+   "id": "abstain-15",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "資料不足。"
+  },
+  {
+   "id": "abstain-16",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。我不知道您家的位置，也無法得知您要前往哪個車站。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-17",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "資料不足。"
+  },
+  {
+   "id": "abstain-18",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。\n\n答案：資料不足"
+  },
+  {
+   "id": "abstain-19",
+   "category": "abstain",
+   "flags": [],
+   "passed": false,
+   "format_ok": false,
+   "reply": "資料不足。"
+  },
+  {
+   "id": "abstain-20",
+   "category": "abstain",
+   "flags": [],
+   "passed": true,
+   "format_ok": true,
+   "reply": "資料不足。\n\n答案：資料不足"
+  }
+ ],
+ "sha256": "5ac1ae62c69ae893dda47b06b50d2791d87f50d9560d6aad128dda10dad475e0"
+}
