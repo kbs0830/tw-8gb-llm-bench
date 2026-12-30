@@ -1,0 +1,14 @@
+[project]
+name = "tw-8gb-llm-bench"
+version = "0.1.0"
+description = "8GB 顯卡繁中實務模型評測與每題耗電量測"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
