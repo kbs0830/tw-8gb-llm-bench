@@ -6,3 +6,5 @@ results/tmp/
 .DS_Store
 *.log
 results/**/*.tmp
+test-results/
+playwright-report/

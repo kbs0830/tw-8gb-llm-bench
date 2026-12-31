@@ -14,3 +14,20 @@ jobs:
       # 只用標準函式庫，不需要安裝任何套件
       - run: python -m unittest -v
       - run: python -m bench.build_tasks && git diff --exit-code bench/tasks
+      - run: python -m bench.site && git diff --exit-code docs/pareto.svg
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      # 直接相依已鎖版號；還沒有 lockfile
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
