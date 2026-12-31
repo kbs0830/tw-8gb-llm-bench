@@ -66,6 +66,32 @@ for (const { path, lang } of PAGES) {
       await expect(page.locator('.cell')).toHaveCount(100);
     });
 
+    test('first screen on a phone shows the conclusion and the whole chart', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const chart = (await page.locator('.chartbox:visible svg').boundingBox())!;
+      expect(chart.y + chart.height).toBeLessThanOrEqual(844);
+      expect((await page.locator('.conclusion').boundingBox())!.y).toBeLessThan(chart.y);
+    });
+
+    test('touch targets are at least 44px', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openCompare(page);
+      const targets = page.locator('.lang a, footer a, select, .controls .check, .pick, summary, .chartbox:visible .hit');
+      for (const target of await targets.all()) {
+        const box = (await target.boundingBox())!;
+        expect(Math.min(box.width, box.height), await target.evaluate((e) => e.outerHTML.slice(0, 80))).toBeGreaterThanOrEqual(44);
+      }
+    });
+
+    test('desktop columns line up at top and bottom', async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      const [left, right] = await page.locator('.col > h3').evaluateAll((h) => h.map((e) => e.getBoundingClientRect().top));
+      expect(left).toBe(right);
+      const figure = (await page.locator('figure').boundingBox())!;
+      const list = (await page.locator('ol.models').boundingBox())!;
+      expect(Math.abs(figure.y + figure.height - (list.y + list.height))).toBeLessThanOrEqual(1);
+    });
+
     test('sorting works in both directions', async ({ page }) => {
       expect((await names(page))[0]).toBe('gemma3:12b');
       await page.locator('select.dir').selectOption('asc');

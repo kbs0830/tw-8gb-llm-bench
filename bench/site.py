@@ -15,6 +15,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -35,15 +36,15 @@ TEXT = {
         "skip": "跳到主要內容", "other": "English", "other_lang": "en",
         "h1": "8GB 顯卡模型天梯", "sub": "答對幾題，對上每答一題花多少電",
         "conclusion": "先講結論", "limits": "看數字之前要知道的限制",
-        "board": "顯卡：{hw}", "chart": "正確數 × 耗電",
-        "chart_hint": "越左上越好。實心點在效率前緣：沒有別的模型「耗電不比它多、答對不比它少」。點一下可選取。",
-        "legend_front": "效率前緣", "legend_dom": "被支配", "legend_cpu": "方形：部分在 CPU 上跑",
+        "chart": "答對題數 × 耗電", "key": "耗電只算顯卡。", "spill_short": "部分在 CPU",
+        "chart_hint": "越左上越好。「有更划算的選擇」指另一個模型耗電不比它多、答對不比它少，而且至少一項更好。點一下可選取。",
+        "legend_front": "沒有更划算的", "legend_dom": "有更划算的選擇", "legend_cpu": "方形：部分在 CPU 上算",
         "metric": "正確率看哪一組", "metric_all": "全部 100 題", "metric_tool": "只看工具呼叫 20 題",
-        "fit": "只看完全放得進 8GB 顯卡的模型",
+        "fit": "只看完全放得進 8GB 顯示記憶體的模型",
         "sort": "排序依據", "s_correct": "答對題數", "s_tool": "工具呼叫答對", "s_energy": "每題耗電",
         "s_speed": "生成速度", "s_name": "模型名稱", "desc_dir": "高到低", "asc_dir": "低到高", "dir": "排序方向",
-        "list": "模型清單", "correct": "答對", "tool": "工具呼叫", "energy": "每題耗電", "speed": "生成速度",
-        "vram": "顯存", "fits": "放得下", "spills": "部分退到 CPU", "front": "效率前緣", "dom": "被支配",
+        "list": "模型清單", "correct": "答對", "tool": "工具", "energy": "每題耗電", "speed": "生成速度",
+        "spills": "部分在 CPU 上算", "front": "沒有更划算的", "dom": "有更划算的選擇",
         "unit_speed": "token/秒", "unmeasured": "未量測",
         "compare": "兩個模型逐題比較", "compare_hint": "在圖或清單上選兩個模型，這裡會列出 100 題的勝負。",
         "noscript": "停用 JavaScript 時只能看圖與清單；篩選、排序、逐題比較需要 JavaScript。",
@@ -54,10 +55,10 @@ TEXT = {
         "point": "{m}：答對 {c}/{t}，每題 {e} mWh，{f}",
         "cat_tool": "工具呼叫", "cat_transit": "交通時刻", "cat_compliance": "合規算術",
         "cat_zhtw": "繁中用語與摘要", "cat_abstain": "拒答",
-        "c_top": "答對最多的是 {m}（{c}/100）。", "c_top_cpu": "但它在這張卡上放不下，有一部分在 CPU 上算，實際耗電比圖上高。",
-        "c_value": "完全放得進顯卡的模型裡，{m} 的答對數（{c}）跟最高的 {best}（{bc}）分不出高下，每題耗電只有後者的 {pct}%。",
-        "c_value_best": "完全放得進顯卡的模型裡，{m} 答對最多（{c}/100），每題 {e} mWh。",
-        "c_low": "最省電的是 {m}（每題 {e} mWh），但只答對 {c}/100。",
+        "c_top": "答對最多：{m}（{c}/100）", "c_top_cpu": "，但這張卡放不下。", "stop": "。",
+        "c_value": "放得下的裡面最划算：{m}（{c}），跟最高的 {best}（{bc}）分不出高下，耗電只有 {pct}%。",
+        "c_value_best": "放得下的裡面答對最多：{m}（{c}/100），每題 {e} mWh。",
+        "c_low": "最省電：{m}（{e} mWh），但只答對 {c}。",
         "l_gpu": "耗電只算顯卡板卡功率，不含 CPU、記憶體與主機。",
         "l_ten": "耗電是固定 10 題的平均（v3 量測，5 輪變異係數最大 {cv}%），不是 100 題的平均。",
         "l_cpu": "{m} 有一部分在 CPU 上算，實際耗電更高。",
@@ -73,16 +74,16 @@ TEXT = {
         "skip": "Skip to main content", "other": "Chinese (Traditional)", "other_lang": "zh-TW",
         "h1": "8GB GPU model ladder", "sub": "Correct answers against the energy each query costs",
         "conclusion": "The short answer", "limits": "Limits to know before reading the numbers",
-        "board": "GPU: {hw}", "chart": "Accuracy × energy",
-        "chart_hint": "Up and left is better. Filled points are on the efficiency frontier: no other model uses no more energy and answers no fewer. Select a point to mark it.",
-        "legend_front": "Efficiency frontier", "legend_dom": "Dominated", "legend_cpu": "Square: partly on CPU",
+        "chart": "Accuracy × energy", "key": "Energy counts the GPU only.", "spill_short": "Partly on CPU",
+        "chart_hint": "Up and left is better. A better deal means another model uses no more energy, answers no fewer and beats it on at least one. Select a point to mark it.",
+        "legend_front": "Nothing beats it", "legend_dom": "A better deal exists", "legend_cpu": "Square: partly on CPU",
         "metric": "Accuracy measure", "metric_all": "All 100 questions", "metric_tool": "20 tool-calling questions only",
         "fit": "Only models that fit entirely in 8GB of VRAM",
         "sort": "Sort by", "s_correct": "Correct answers", "s_tool": "Tool-calling correct", "s_energy": "Energy per query",
         "s_speed": "Generation speed", "s_name": "Model name", "desc_dir": "High to low", "asc_dir": "Low to high",
         "dir": "Sort direction",
-        "list": "Models", "correct": "Correct", "tool": "Tool calling", "energy": "Energy per query", "speed": "Speed",
-        "vram": "VRAM", "fits": "Fits", "spills": "Spills to CPU", "front": "Frontier", "dom": "Dominated",
+        "list": "Models", "correct": "Correct", "tool": "Tools", "energy": "Energy per query", "speed": "Speed",
+        "spills": "Partly on CPU", "front": "Nothing beats it", "dom": "A better deal exists",
         "unit_speed": "tok/s", "unmeasured": "Not measured",
         "compare": "Question-by-question comparison",
         "compare_hint": "Select two models in the chart or list to see who won each of the 100 questions.",
@@ -96,11 +97,11 @@ TEXT = {
         "point": "{m}: {c}/{t} correct, {e} mWh per query, {f}",
         "cat_tool": "Tool calling", "cat_transit": "Transit times", "cat_compliance": "Rules and arithmetic",
         "cat_zhtw": "Wording and summaries", "cat_abstain": "Abstention",
-        "c_top": "{m} answers the most ({c}/100).",
-        "c_top_cpu": " It does not fit on this card, though: part of it runs on the CPU, so real energy use is higher than shown.",
-        "c_value": "Among models that fit in VRAM, {m} ({c} correct) is too close to the best, {best} ({bc}), to rank, and uses {pct}% of its energy per query.",
-        "c_value_best": "Among models that fit in VRAM, {m} answers the most ({c}/100) at {e} mWh per query.",
-        "c_low": "{m} uses the least energy ({e} mWh per query) but gets only {c}/100.",
+        "c_top": "Most correct: {m} ({c}/100)",
+        "c_top_cpu": ", but it does not fit on this card.", "stop": ".",
+        "c_value": "Best deal that fits: {m} ({c}), too close to {best} ({bc}) to rank, at {pct}% of the energy.",
+        "c_value_best": "Most correct that fits: {m} ({c}/100) at {e} mWh per query.",
+        "c_low": "Least energy: {m} ({e} mWh), but only {c} correct.",
         "l_gpu": "Energy covers GPU board power only, not the CPU, memory or the rest of the machine.",
         "l_ten": "Energy is the average over a fixed set of 10 questions (v3 run, worst 5-round CV {cv}%), not over all 100.",
         "l_cpu": "{m} runs partly on the CPU, so it uses more energy than shown.",
@@ -189,7 +190,7 @@ def frontier(models: list[dict], metric: str) -> set[str]:
 def conclusions(board: dict, lang: str) -> list[str]:
     t, models, noise = TEXT[lang], board["models"], board["noise"]
     top = max(models, key=lambda m: m["correct"])
-    out = [t["c_top"].format(m=top["name"], c=top["correct"]) + (t["c_top_cpu"] if top["offloaded"] else "")]
+    out = [t["c_top"].format(m=top["name"], c=top["correct"]) + t["c_top_cpu" if top["offloaded"] else "stop"]]
     fit = [m for m in models if not m["offloaded"] and m["energy"] is not None]
     if fit:
         best = max(fit, key=lambda m: m["correct"])
@@ -206,19 +207,30 @@ def conclusions(board: dict, lang: str) -> list[str]:
     return out
 
 
+def key_limit(board: dict, lang: str) -> str:
+    """最重要的限制，放在圖的正下方。"""
+    t = TEXT[lang]
+    spilled = [t["l_cpu"].format(m=m["name"]) for m in board["models"] if m["offloaded"]]
+    return ("" if lang == "zh" else " ").join([t["key"], *spilled])
+
+
 def limits(board: dict, lang: str) -> list[str]:
     t, models = TEXT[lang], board["models"]
     measured = [m for m in models if m["energy"] is not None]
     out = [t["l_gpu"]]
     if measured:
         out.append(t["l_ten"].format(cv=f"{max(m['cv'] for m in measured) * 100:.2f}"))
-    out += [t["l_cpu"].format(m=m["name"]) for m in models if m["offloaded"]]
     out += [t["l_card"], t["l_noise"].format(noise=board["noise"])]
     for i, a in enumerate(measured):
         for b in measured[i + 1:]:
             if abs(a["energy"] - b["energy"]) <= max(a["cv"] * a["energy"], b["cv"] * b["energy"]):
                 out.append(t["l_close"].format(a=a["name"], b=b["name"]))
     return out
+
+
+def board_title(hardware: str) -> str:
+    """rtx3070-8gb → RTX 3070 8GB。"""
+    return re.sub(r"(?<=[A-Z])(?=\d{3})", " ", hardware.upper().replace("-", " "))
 
 
 def _step(top: float) -> int:
@@ -273,7 +285,7 @@ def scatter(models: list[dict], lang: str, metric: str, *, standalone: bool = Fa
         shape = (f'<rect x="{x - 5}" y="{y - 5}" width="10" height="10" {look}/>' if m["offloaded"]
                  else f'<circle cx="{x}" cy="{y}" r="5.5" {look}/>')
         flip = x > w * 0.6
-        hit = "" if standalone else f'<circle class="hit" cx="{x}" cy="{y}" r="14" fill="transparent"/><circle class="ring" cx="{x}" cy="{y}" r="10" fill="none"/>'
+        hit = "" if standalone else f'<circle class="hit" cx="{x}" cy="{y}" r="28" fill="transparent"/><circle class="ring" cx="{x}" cy="{y}" r="10" fill="none"/>'
         out.append(f'<g class="pt"{attrs}>{hit}{shape}<text x="{x - 13 if flip else x + 13}" y="{y + 4}" '
                    f'text-anchor="{"end" if flip else "start"}" fill="#1a1a1a" stroke="#fafaf8" stroke-width="4" paint-order="stroke">{escape(m["name"])}</text></g>')
     out.append("</svg>")
@@ -286,16 +298,18 @@ def _options(t: dict, keys: list[tuple[str, str]]) -> str:
 
 def _row(m: dict, t: dict, front: bool) -> str:
     energy = f"{m['energy']:.2f} mWh" if m["energy"] is not None else t["unmeasured"]
-    where = t["spills"] if m["offloaded"] else t["fits"]
     status = "" if m["energy"] is None else t["front" if front else "dom"]
+    spill = f'<span class="spill">{escape(t["spill_short"])}</span>' if m["offloaded"] else ""
     attrs = (f'data-model="{escape(m["name"])}" data-correct="{m["correct"]}" data-tool="{m["tool"]}" '
              f'data-energy="{"" if m["energy"] is None else m["energy"]}" data-speed="{m["speed"]}" '
              f'data-fit="{0 if m["offloaded"] else 1}"')
-    cells = [(t["correct"], f"{m['correct']}/100"), (t["tool"], f"{m['tool']}/20"), (t["energy"], energy),
-             (t["speed"], f"{m['speed']:.1f} {t['unit_speed']}"), (t["vram"], where)]
-    dl = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in cells)
+    # 第三欄：畫面上是否顯示欄名（mWh、token/秒 本身看得懂，欄名只留給螢幕閱讀器）
+    cells = [(t["correct"], f"{m['correct']}/100", ""), (t["tool"], f"{m['tool']}/20", ""),
+             (t["energy"], energy, "sr"), (t["speed"], f"{m['speed']:.1f} {t['unit_speed']}", "sr")]
+    dl = "".join(f'<div><dt class="{c}">{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k, v, c in cells)
     return (f'<li class="row" {attrs}><button type="button" class="pick" aria-pressed="false">'
-            f'<span class="name">{escape(m["name"])}</span><span class="status">{escape(status)}</span></button>'
+            f'<span class="name">{escape(m["name"])}</span>'
+            f'<span class="tags">{spill}<span class="status">{escape(status)}</span></span></button>'
             f"<dl>{dl}</dl></li>")
 
 
@@ -328,26 +342,25 @@ def _section(board: dict, index: int, lang: str, prompts: dict) -> str:
                                 drv=first["driver"], quant=quants)
     n = f"b{index}"
     return f"""<section class="board" aria-labelledby="{n}-h">
-<h2 id="{n}-h">{escape(t["board"].format(hw=board["hardware"]))}</h2>
-<p class="meta">{escape(method)}</p>
-<h3>{escape(t["conclusion"])}</h3>
+<h2 id="{n}-h">{escape(board_title(board["hardware"]))}</h2>
+<h3 class="lead">{escape(t["conclusion"])}</h3>
 <ul class="conclusion">{"".join(f"<li>{escape(x)}</li>" for x in conclusions(board, lang))}</ul>
-<h3>{escape(t["limits"])}</h3>
-<ul class="limits">{"".join(f"<li>{escape(x)}</li>" for x in limits(board, lang))}</ul>
+<div class="layout">
+<div class="col">
+<h3>{escape(t["chart"])}</h3>
+<figure>
+{"".join(charts)}
+<figcaption><p class="key">{escape(key_limit(board, lang))}</p><p class="legend"><span>● {escape(t["legend_front"])}</span> <span>○ {escape(t["legend_dom"])}</span> <span>□ {escape(t["legend_cpu"])}</span></p><p>{escape(t["chart_hint"])}</p></figcaption>
+</figure>
+</div>
+<div class="col">
+<h3>{escape(t["list"])}</h3>
 <div class="controls" hidden>
 <label>{escape(t["metric"])} <select class="metric">{_options(t, [("correct", "metric_all"), ("tool", "metric_tool")])}</select></label>
-<label class="check"><input type="checkbox" class="fit"> {escape(t["fit"])}</label>
 <label>{escape(t["sort"])} <select class="sort">{_options(t, [("correct", "s_correct"), ("tool", "s_tool"), ("energy", "s_energy"), ("speed", "s_speed"), ("model", "s_name")])}</select></label>
 <label>{escape(t["dir"])} <select class="dir">{_options(t, [("desc", "desc_dir"), ("asc", "asc_dir")])}</select></label>
+<label class="check"><input type="checkbox" class="fit"> {escape(t["fit"])}</label>
 </div>
-<div class="layout">
-<figure>
-<h3>{escape(t["chart"])}</h3>
-{"".join(charts)}
-<figcaption>{escape(t["chart_hint"])}<span class="legend"><span>● {escape(t["legend_front"])}</span> <span>○ {escape(t["legend_dom"])}</span> <span>□ {escape(t["legend_cpu"])}</span></span></figcaption>
-</figure>
-<div>
-<h3>{escape(t["list"])}</h3>
 <ol class="models">{"".join(_row(m, t, m["name"] in front) for m in ranked)}</ol>
 </div>
 </div>
@@ -356,6 +369,9 @@ def _section(board: dict, index: int, lang: str, prompts: dict) -> str:
 <p class="status-line" role="status">{escape(t["compare_hint"])}</p>
 <div class="matrix"></div>
 </div>
+<h3>{escape(t["limits"])}</h3>
+<ul class="limits">{"".join(f"<li>{escape(x)}</li>" for x in limits(board, lang))}</ul>
+<p class="meta">{escape(method)}</p>
 <script type="application/json" class="data">{blob}</script>
 </section>"""
 
@@ -383,7 +399,7 @@ def page(boards: list[dict], lang: str, prompts: dict) -> str:
 <header>
 <p class="lang"><a href="{other}" hreflang="{t["other_lang"]}">{escape(t["other"])}</a></p>
 <h1>{escape(t["h1"])}</h1>
-<p>{escape(t["sub"])}</p>
+<p class="sub">{escape(t["sub"])}</p>
 </header>
 <main id="main" tabindex="-1">
 <noscript><p>{escape(t["noscript"])}</p></noscript>
@@ -478,7 +494,7 @@ def llms_txt(boards: list[dict]) -> str:
         for m in sorted(b["models"], key=lambda m: -m["correct"]):
             energy = "not measured" if m["energy"] is None else f"{m['energy']:.2f}"
             out.append(f"| {m['name']} | {m['correct']} | {m['tool']} | {energy} | {'yes' if m['offloaded'] else 'no'} |")
-        out += ["", "Limits:", *(f"- {x}" for x in limits(b, "en")), ""]
+        out += ["", "Limits:", f"- {key_limit(b, 'en')}", *(f"- {x}" for x in limits(b, "en")), ""]
     out += ["## Files", "", "- [CSV](leaderboard.csv)", "- [Croissant metadata](croissant.json)",
             "- [English page](en/index.html)", "- [Traditional Chinese page](index.html)", f"- [Source]({REPO})", ""]
     return "\n".join(out)
