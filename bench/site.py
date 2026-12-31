@@ -25,6 +25,8 @@ from bench import report
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 REPO = "https://github.com/kbs0830/tw-8gb-llm-bench"
+# GitHub Pages 專案網站，在子路徑底下：頁內連結一律用相對路徑，只有給外部讀的網址用這個
+SITE = "https://kbs0830.github.io/tw-8gb-llm-bench/"
 CATEGORIES = ("tool", "transit", "compliance", "zhtw", "abstain")
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; "
        "form-action 'none'; require-trusted-types-for 'script'")
@@ -391,6 +393,10 @@ def page(boards: list[dict], lang: str, prompts: dict) -> str:
 <meta name="description" content="{escape(t["desc"])}">
 <title>{escape(t["title"])}</title>
 <link rel="icon" href="data:,">
+<link rel="canonical" href="{SITE}{"" if lang == "zh" else "en/"}">
+<link rel="alternate" hreflang="zh-TW" href="{SITE}">
+<link rel="alternate" hreflang="en" href="{SITE}en/">
+<link rel="alternate" hreflang="x-default" href="{SITE}">
 <link rel="stylesheet" href="{base}style.css">
 <script src="{base}app.js" defer></script>
 </head>
@@ -467,13 +473,13 @@ def croissant(boards: list[dict], csv_text: str) -> dict:
         "name": "tw-8gb-llm-bench", "version": "1.0.0",
         "description": ("Accuracy on 100 Traditional Chinese practical tasks and GPU energy per query for local open "
                         "models on 8GB GPUs. Energy covers the GPU only and is averaged over a fixed 10-question set."),
-        "url": REPO, "license": "https://opensource.org/license/mit",
+        "url": SITE, "sameAs": REPO, "license": "https://opensource.org/license/mit",
         "creator": {"@type": "sc:Person", "name": "kbs0830", "url": "https://github.com/kbs0830"},
         "datePublished": max(m["date"] for m in models),
         "citeAs": f"kbs0830. tw-8gb-llm-bench. {REPO}",
         "distribution": [{
             "@type": "cr:FileObject", "@id": "leaderboard.csv", "name": "leaderboard.csv",
-            "contentUrl": "leaderboard.csv", "encodingFormat": "text/csv",
+            "contentUrl": f"{SITE}leaderboard.csv", "encodingFormat": "text/csv",
             "sha256": hashlib.sha256(csv_text.encode("utf-8")).hexdigest(),
         }],
         "recordSet": [{
@@ -495,8 +501,8 @@ def llms_txt(boards: list[dict]) -> str:
             energy = "not measured" if m["energy"] is None else f"{m['energy']:.2f}"
             out.append(f"| {m['name']} | {m['correct']} | {m['tool']} | {energy} | {'yes' if m['offloaded'] else 'no'} |")
         out += ["", "Limits:", f"- {key_limit(b, 'en')}", *(f"- {x}" for x in limits(b, "en")), ""]
-    out += ["## Files", "", "- [CSV](leaderboard.csv)", "- [Croissant metadata](croissant.json)",
-            "- [English page](en/index.html)", "- [Traditional Chinese page](index.html)", f"- [Source]({REPO})", ""]
+    out += ["## Files", "", f"- [CSV]({SITE}leaderboard.csv)", f"- [Croissant metadata]({SITE}croissant.json)",
+            f"- [English page]({SITE}en/)", f"- [Traditional Chinese page]({SITE})", f"- [Source]({REPO})", ""]
     return "\n".join(out)
 
 

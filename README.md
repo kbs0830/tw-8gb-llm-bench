@@ -4,6 +4,8 @@
 >
 > 專為台灣常見 8GB 顯卡（RTX 3070／4060 等）打造的開源可重現評測框架：公開評比最新本地開源小模型在「台灣實務知識、繁中工具呼叫零幻覺率、生成速度與每題實測耗電（Wh）」的真實表現。
 
+**互動天梯網站 / Live leaderboard：<https://kbs0830.github.io/tw-8gb-llm-bench/>**（[English](https://kbs0830.github.io/tw-8gb-llm-bench/en/)）
+
 ![準確率 × 每題顯卡耗電的 Pareto 散點圖（自動產生）](docs/pareto.svg)
 
 實心點代表沒有更划算的選擇、空心點代表有更划算的、方形代表部分在 CPU 上算。耗電只算顯卡、是固定 10 題的平均（不是 100 題）；正確數只在一張 RTX 3070 上跑，相差 5 題以內不能排高下。完整限制見天梯網頁與 [`docs/FINDINGS_V3.md`](docs/FINDINGS_V3.md)。

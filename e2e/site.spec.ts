@@ -1,5 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { extname, join } from 'node:path';
 
 const PAGES = [
   { path: '/', lang: 'zh-TW' },
@@ -142,4 +146,50 @@ test('matrix counts add up to the totals in the CSV', async ({ page, request }) 
   expect(both + onlyA).toBe(correct('phi4-mini'));
   expect(both + onlyB).toBe(correct('llama3.1:8b'));
   expect(both + onlyA + onlyB + neither).toBe(100);
+});
+
+const SITE = 'https://kbs0830.github.io/tw-8gb-llm-bench/';
+const PREFIX = new URL(SITE).pathname;
+const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript' };
+
+test('every internal link and resource answers 200 under the project subpath', async ({ page, request }) => {
+  // 跟 GitHub Pages 一樣：只有子路徑底下有東西，資料夾網址回 index.html
+  const server = createServer((req, res) => {
+    const path = new URL(req.url ?? '/', 'http://local').pathname;
+    const file = path.slice(PREFIX.length).replace(/(^|\/)$/, '$1index.html');
+    const missing = () => void res.writeHead(404).end();
+    if (!path.startsWith(PREFIX) || file.includes('..')) return missing();
+    readFile(join('dist', file)).then(
+      (body) => void res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'text/plain; charset=utf-8' }).end(body),
+      missing,
+    );
+  });
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+  const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const local = (url: string) => url.replace(SITE, `${origin}${PREFIX}`);
+  try {
+    const found = new Set<string>();
+    page.on('response', (r) => void (r.url().startsWith(origin) && expect.soft(r.status(), r.url()).toBe(200)));
+    for (const path of ['', 'en/']) {
+      await page.goto(`${origin}${PREFIX}${path}`);
+      await expect(page.locator('.controls')).toBeVisible();
+      const links = await page.locator('a[href], link[href], script[src]').evaluateAll((nodes) =>
+        nodes.map((n) => (n as HTMLAnchorElement).href || (n as HTMLScriptElement).src),
+      );
+      for (const link of links) found.add(local(link));
+    }
+    const llms = await (await request.get(`${origin}${PREFIX}llms.txt`)).text();
+    for (const [, url = ''] of llms.matchAll(/\]\(([^)]+)\)/g)) found.add(local(new URL(url, SITE).href));
+    const croissant = await (await request.get(`${origin}${PREFIX}croissant.json`)).json();
+    found.add(local(croissant.url)).add(local(croissant.distribution[0].contentUrl));
+
+    const internal = [...found].filter((url) => url.startsWith(`${origin}/`));
+    for (const name of ['', 'en/', 'style.css', 'app.js', 'leaderboard.csv', 'croissant.json', 'llms.txt']) {
+      expect(internal).toContain(`${origin}${PREFIX}${name}`);
+    }
+    for (const url of internal) expect.soft((await request.get(url)).status(), url).toBe(200);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
 });

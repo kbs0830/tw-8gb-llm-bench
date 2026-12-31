@@ -68,7 +68,20 @@ class BuildTest(unittest.TestCase):
             for tag in re.findall(r"<script[^>]*>", text):
                 self.assertTrue("src=" in tag or 'type="application/json"' in tag, tag)
             self.assertIsNone(re.search(r"<[^>]*\s(on\w+|style)=", text), name)
-            self.assertIsNone(re.search(r'(src=|<link[^>]*href=)"(https?:)?//', text), name)
+            # 會被瀏覽器載入的資源不能指到外站，也不能用根路徑（網站在子路徑下）
+            self.assertIsNone(re.search(r'(src=|<link rel="(stylesheet|icon)" href=)"(https?:|/)', text), name)
+            self.assertIsNone(re.search(r'href="/', text), name)
+
+    def test_public_urls_use_the_project_subpath(self):
+        for name, own in (("index.html", site.SITE), ("en/index.html", site.SITE + "en/")):
+            text = self.read(name)
+            self.assertIn(f'<link rel="canonical" href="{own}">', text)
+            for lang, url in (("zh-TW", site.SITE), ("en", site.SITE + "en/"), ("x-default", site.SITE)):
+                self.assertIn(f'<link rel="alternate" hreflang="{lang}" href="{url}">', text)
+        self.assertIn(f"]({site.SITE}leaderboard.csv)", self.read("llms.txt"))
+        doc = json.loads(self.read("croissant.json"))
+        self.assertEqual(doc["url"], site.SITE)
+        self.assertEqual(doc["distribution"][0]["contentUrl"], site.SITE + "leaderboard.csv")
 
     def test_croissant_matches_csv(self):
         doc = json.loads(self.read("croissant.json"))
